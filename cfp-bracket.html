@@ -1,6 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CFP Bracket Challenge 2026-27</title>
@@ -34,16 +32,16 @@ input{width:100%;padding:10px;box-sizing:border-box;background:#1a1a1a;color:#ff
 <div class="wrap">
 <header>
 <h1>🏈 CFP Bracket Challenge 2026-27 🏈</h1>
-<div>Submit by Thursday, Dec 17 at 11:59 PM CT. Click a team to advance it.</div>
+<div>Submit by Friday, Dec 18 at 6:59 PM CT. Click a team to advance it.</div>
 </header>
 
-<div id="msg" class="msg"></div>
+<div id="msg" class="msg err" style="display: none;"></div>
 
 <div class="rounds">
-<div><h2>First Round</h2><div id="c-r1"></div></div>
-<div><h2>Quarterfinals</h2><div id="c-qf"></div></div>
-<div><h2>Semifinals</h2><div id="c-sf"></div></div>
-<div><h2>Championship</h2><div id="c-ch"></div></div>
+<div><h2>First Round</h2><div id="c-r1"><div class="game"><div class="gl">Boise State vs Texas · Sat Dec 19, 2:30 PM CT</div><button class="team " onclick="pick(1,'Boise State')"><img src="boise-state.png" alt="">Boise State</button><button class="team sel" onclick="pick(1,'Texas')"><img src="texas.png" alt="">Texas</button></div><div class="game"><div class="gl">Indiana vs BYU · Fri Dec 18, 7:00 PM CT</div><button class="team sel" onclick="pick(2,'Indiana')"><img src="indiana.png" alt="">Indiana</button><button class="team " onclick="pick(2,'BYU')"><img src="byu.png" alt="">BYU</button></div><div class="game"><div class="gl">Iowa vs Tennessee · Sat Dec 19, 11:00 AM CT</div><button class="team " onclick="pick(3,'Iowa')"><img src="iowa.png" alt="">Iowa</button><button class="team sel" onclick="pick(3,'Tennessee')"><img src="tennessee.png" alt="">Tennessee</button></div><div class="game"><div class="gl">Texas Tech vs Miami · Sat Dec 19, 6:30 PM CT</div><button class="team sel" onclick="pick(4,'Texas Tech')"><img src="texas-tech.png" alt="">Texas Tech</button><button class="team " onclick="pick(4,'Miami')"><img src="miami.png" alt="">Miami</button></div></div></div>
+<div><h2>Quarterfinals</h2><div id="c-qf"><div class="game"><div class="gl">Rose Bowl (QF) · Fri Jan 1, 8:00 PM ET</div><button class="team " onclick="pick(5,'Wake Forest')"><img src="wake-forest.png" alt="">Wake Forest</button><button class="team sel" onclick="pick(5,'Texas')"><img src="texas.png" alt="">Texas</button></div><div class="game"><div class="gl">Peach Bowl (QF) · Fri Jan 1, 4:00 PM ET</div><button class="team sel" onclick="pick(6,'Georgia')"><img src="georgia.png" alt="">Georgia</button><button class="team " onclick="pick(6,'Indiana')"><img src="indiana.png" alt="">Indiana</button></div><div class="game"><div class="gl">Cotton Bowl (QF) · Fri Jan 1, 12:00 PM ET</div><button class="team sel" onclick="pick(7,'Notre Dame')"><img src="notre-dame.png" alt="">Notre Dame</button><button class="team " onclick="pick(7,'Tennessee')"><img src="tennessee.png" alt="">Tennessee</button></div><div class="game"><div class="gl">Fiesta Bowl (QF) · Wed Dec 30, 7:30 PM ET</div><button class="team " onclick="pick(8,'Utah')"><img src="utah.png" alt="">Utah</button><button class="team sel" onclick="pick(8,'Texas Tech')"><img src="texas-tech.png" alt="">Texas Tech</button></div></div></div>
+<div><h2>Semifinals</h2><div id="c-sf"><div class="game"><div class="gl">Orange Bowl (SF) · Thu Jan 14, 7:30 PM ET</div><button class="team sel" onclick="pick(9,'Texas')"><img src="texas.png" alt="">Texas</button><button class="team " onclick="pick(9,'Georgia')"><img src="georgia.png" alt="">Georgia</button></div><div class="game"><div class="gl">Sugar Bowl (SF) · Fri Jan 15, 7:30 PM ET</div><button class="team sel" onclick="pick(10,'Notre Dame')"><img src="notre-dame.png" alt="">Notre Dame</button><button class="team " onclick="pick(10,'Texas Tech')"><img src="texas-tech.png" alt="">Texas Tech</button></div></div></div>
+<div><h2>Championship</h2><div id="c-ch"><div class="game"><div class="gl">National Championship · Mon Jan 25, 7:30 PM ET</div><button class="team sel" onclick="pick(11,'Texas')"><img src="texas.png" alt="">Texas</button><button class="team " onclick="pick(11,'Notre Dame')"><img src="notre-dame.png" alt="">Notre Dame</button></div></div></div>
 </div>
 
 <div class="submit">
@@ -84,7 +82,7 @@ const LOGO = {
  'Wake Forest':'wake-forest.png', 'Georgia':'georgia.png', 'Notre Dame':'notre-dame.png', 'Utah':'utah.png'
 };
 function logo(t){ const f = LOGO[t]; return f ? `<img src="${f}" alt="">` : ''; }
-const DEADLINE = new Date('2026-12-17T23:59:00-06:00');
+const DEADLINE = new Date('2026-12-18T18:59:00-06:00');
 const MAIL = 'Mary.Johnson334da7@va.gov';
 
 // Options available for a game, given the picks/results in state s
@@ -137,7 +135,7 @@ function show(text, kind){
 }
 
 function submitBracket(){
- if(new Date() > DEADLINE) return show('Submissions closed at the Dec 17 deadline.', 'err');
+ if(new Date() > DEADLINE) return show('Submissions closed at the Dec 18 deadline (6:59 PM CT).', 'err');
 
  const name = document.getElementById('name').value.trim();
  const email = document.getElementById('email').value.trim();
@@ -197,5 +195,6 @@ window.onload = function(){
  render();
 };
 </script>
-</body>
-</html>
+
+
+</body></html>
